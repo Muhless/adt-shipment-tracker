@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: adt_shipment_tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - adt_tracker_data:/var/lib/postgresql/data
+
+volumes:
+  adt_tracker_data:
