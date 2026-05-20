@@ -12,7 +12,7 @@ import (
 )
 
 type AuthService interface {
-	Register(name, email, password string, role domain.Role) error
+	Register(name, email, password string, role domain.Role) (*domain.User, error)
 	Login(email, password string) (string, error)
 }
 type authService struct {

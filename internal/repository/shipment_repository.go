@@ -3,6 +3,7 @@ package repository
 import (
 	"adt-shipment-tracker/internal/domain"
 	"database/sql"
+	"fmt"
 	"time"
 )
 
@@ -134,4 +135,9 @@ func (r *shipmentRepository) CountToday() (int, error) {
 	var count int
 	err := r.db.QueryRow(query).Scan(&count)
 	return count, err
+}
+
+func GenerateTrackingNumber(count int) string {
+	date := time.Now().Format("20060102")
+	return fmt.Sprintf("ADT-%s-%04d", date, count+1)
 }
